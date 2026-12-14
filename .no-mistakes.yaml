@@ -41,3 +41,13 @@ test:
 
 pr:
   template: .github/no-mistakes-pr-template.md
+
+review:
+  path_instructions:
+    - path: "recording/src/workflow_use_recording/**"
+      instructions: |
+        Credential steps carry only the field kind, never the value. Distinguish
+        those steps from separately captured typed usernames and passwords, which
+        may be returned once in the no-store stop response. Never retain one-time
+        codes or return autofilled credentials. Blocked-start logs include status
+        and network, not the URL or provider message.
