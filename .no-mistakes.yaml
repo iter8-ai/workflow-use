@@ -46,16 +46,19 @@ review:
   path_instructions:
     - path: "recording/src/workflow_use_recording/**"
       instructions: |
-        Credential steps carry only the field kind, never the value. In the
-        isolated sign-in world, capture the current username or password field
-        value only on trusted user input, including edits to prefilled fields.
-        Recorder autofill events, other page-dispatched input, and page console
+        Credential steps carry only the field kind, never the value. Capture
+        and autofill apply only to reusable sign-in username and password fields.
+        Exclude new-password, one-time-code and other secret fields from both.
+        In the isolated sign-in world, capture current values only on trusted
+        user input, including edits to prefilled fields. Skip capture on Google
+        account hosts. Recorder autofill, page-dispatched input and page console
         events cannot change captured values. Return captured values at most once
         in the no-store stop response. Never retain one-time codes. Autofill saved
         logins only in pages and frames whose current origin is listed, including
-        after navigation. Never echo the saved login username or password from
-        the request in any response. Include the website_session grant only in
-        the server-to-server stop handoff for a captured website session.
+        after navigation. Skip autofill in forms with a new-password input.
+        Never echo the saved login username or password from the request in any
+        response. Include the website_session grant only in the server-to-server
+        stop handoff for a captured website session.
         For POST /recordings request-validation 422s, expose only type, loc and
         msg per error. Omit FastAPI's input field for field-level and whole-body
         errors, including when login and website_session are supplied together.
