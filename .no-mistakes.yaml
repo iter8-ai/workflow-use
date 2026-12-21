@@ -50,6 +50,10 @@ review:
         for new-password, one-time-code and other secret fields. Limit isolated-world
         value capture and autofill to reusable sign-in username and password
         fields, excluding new-password, one-time-code and other secret fields.
+        This exclusion applies even when field hints conflict. The current
+        recorder can misclassify one-time-code fields with conflicting hints.
+        Treat that as a defect when reviewing step kinds, isolated-world value
+        capture, stop credentials or autofill.
         Capture current values only on trusted user input, including edits to
         prefilled fields. Skip value capture on Google account hosts. Autofill
         can produce kind-only credential steps. Page-dispatched input and page
@@ -57,12 +61,13 @@ review:
         and passwords at most once in the no-store stop response. Never retain
         one-time codes.
         Autofill saved logins only in pages and frames whose current origin is
-        listed, including after navigation. Fill only empty, visible, enabled,
-        writable fields, at most once per field per document. A field cleared after
-        autofill stays clear. Skip forms with a new-password input. Autofill a
-        username only with an explicit signal such as username or email
-        autocomplete, type=email, or a username, email or login hint. Never use
-        the password-in-form fallback to infer an autofill username field.
+        listed, including after navigation. Fill only empty, visible inputs, at
+        most once per input per document. Skip inputs with disabled or readOnly
+        set on the input itself. A field cleared after autofill stays clear.
+        Skip forms with a new-password input. Autofill a username only with an
+        explicit signal such as username or email autocomplete, type=email, or
+        a username, email or login hint. Never use the password-in-form fallback
+        to infer an autofill username field.
         Never echo the saved login username or password from the request in any
         response. Return websiteSession (grant, origin, googleEmail and filtered
         state) only in the no-store server-to-server stop response for a captured
