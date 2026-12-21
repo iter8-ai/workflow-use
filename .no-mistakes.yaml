@@ -52,17 +52,26 @@ review:
         In the isolated sign-in world, capture current values only on trusted
         user input, including edits to prefilled fields. Skip capture on Google
         account hosts. Recorder autofill, page-dispatched input and page console
-        events cannot change captured values. Return captured values at most once
-        in the no-store stop response. Never retain one-time codes. Autofill saved
-        logins only in pages and frames whose current origin is listed, including
-        after navigation. Skip autofill in forms with a new-password input.
+        events cannot change captured values. Return captured usernames and
+        passwords at most once in the no-store stop response. Never retain
+        one-time codes. Autofill saved logins only in pages and frames whose
+        current origin is listed, including after navigation. Skip autofill in
+        forms with a new-password input. Autofill a username only with an
+        explicit signal such as username or email autocomplete, type=email, or
+        a username, email or login hint. Only capture may treat an unhinted
+        field as a username because its form contains a password input.
         Never echo the saved login username or password from the request in any
-        response. Include the website_session grant only in the server-to-server
-        stop handoff for a captured website session.
+        response. Return the complete websiteSession payload (grant, origin,
+        googleEmail and state with cookies and localStorage) only in the no-store
+        server-to-server stop response for a captured website session.
         For POST /recordings request-validation 422s, expose only type, loc and
         msg per error. Omit FastAPI's input field for field-level and whole-body
         errors, including when login and website_session are supplied together.
-        Never log typed or autofilled sign-in values. For browser startup and
-        initial navigation exceptions, log only the error type and stage when
-        available. Keep URLs, exception messages and tracebacks out of those logs.
+        Never log typed or autofilled sign-in values. When logging website state
+        filtering, include only counts and validated dropped cookie domains.
+        Log only the error type on capture failure. Omit grants, account emails,
+        URLs, cookie and localStorage names and values, exception messages and
+        tracebacks from website-capture logs. For browser startup and initial
+        navigation exceptions, log only the error type and stage when available.
+        Keep URLs, exception messages and tracebacks out of those logs.
         Blocked-start logs contain only status and network.
