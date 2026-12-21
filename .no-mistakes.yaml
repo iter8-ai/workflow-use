@@ -46,8 +46,13 @@ review:
   path_instructions:
     - path: "recording/src/workflow_use_recording/**"
       instructions: |
-        Credential steps carry only the field kind, never the value. Distinguish
-        those steps from separately captured typed usernames and passwords, which
-        may be returned once in the no-store stop response. Never retain one-time
-        codes or return autofilled credentials. Blocked-start logs include status
-        and network, not the URL or provider message.
+        Credential steps carry only the field kind, never the value. Capture typed
+        usernames and passwords only from trusted input in the isolated sign-in
+        world. Page-dispatched input and console events cannot change captured
+        values. Return captured values at most once in the no-store stop response.
+        Never retain one-time codes. Autofill saved logins only in pages and frames
+        whose current origin is listed, including after navigation. Never return
+        autofilled credentials.
+        Never log typed or autofilled sign-in values. For startup failures, log
+        only the error type and stage when available. Omit URLs, exception messages
+        and tracebacks. Blocked-start logs contain only status and network.
