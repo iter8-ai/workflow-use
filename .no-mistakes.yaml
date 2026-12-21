@@ -54,7 +54,9 @@ review:
         in the no-store stop response. Never retain one-time codes. Autofill saved
         logins only in pages and frames whose current origin is listed, including
         after navigation. Never echo the saved login username or password from
-        the request in any response. Omit rejected input from 422 validation errors.
-        Never log typed or autofilled sign-in values. For startup failures, log
-        only the error type and stage when available. Omit URLs, exception messages
-        and tracebacks. Blocked-start logs contain only status and network.
+        the request in any response. Request-validation 422 responses omit rejected
+        input. The URL-resolution 422 exposes only the hostname from the start URL.
+        Never log typed or autofilled sign-in values. For browser startup and
+        initial navigation exceptions, log only the error type and stage when
+        available. Keep URLs, exception messages and tracebacks out of those logs.
+        Blocked-start logs contain only status and network.
