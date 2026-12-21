@@ -199,8 +199,8 @@ SIGN_IN_WORLD = "workflow-use-sign-in"
 SIGN_IN_BINDING = "workflowUseSignIn"
 
 # Runs in an isolated world: its own JavaScript globals and prototypes, invisible to and untouchable by page
-# scripts, and the only context where the sign-in binding exists. Trusted user input captures the current
-# username or password field value, including when the user edits a prefilled field.
+# scripts, and the only context where the sign-in binding exists. It reads what the user typed into a real
+# username or password field and nothing else.
 SIGN_IN_SCRIPT = r"""
 (() => {
   const send = globalThis.__BINDING__;
@@ -225,10 +225,10 @@ SIGN_IN_SCRIPT = r"""
 
 # Fills a saved username and password into the sign-in form of a page on a saved sign-in's origin, so the person
 # demonstrating does not type them. Uses the capture's own field classification: only reusable sign-in fields
-# are filled, never a new-password, one-time code or other secret field. The isolated sign-in listener ignores
-# the synthetic input event emitted by autofill. Each field is filled once while empty; a field the person
-# clears stays cleared. DOM changes (a password step shown after the username step) are filled as they appear;
-# a new document is filled again from Python.
+# are filled, never a new-password, one-time code or other secret field. The values are set the way a page
+# script would, so the events are not trusted and the sign-in capture never reads them back. Each field is
+# filled once while empty; a field the person clears stays cleared. DOM changes (a password step shown after
+# the username step) are filled as they appear; a new document is filled again from Python.
 SIGN_IN_FILL_SCRIPT = r"""
 (login) => {
   const allowedOrigin = () => {
