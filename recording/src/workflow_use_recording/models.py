@@ -127,8 +127,7 @@ class RecordedDownload(BaseModel):
 
 
 class RecordingLogin(BaseModel):
-    """A saved sign-in the demonstration browser fills in for the person. Values never appear in a repr,
-    a log, an event or a response, and the browser session drops them when the recording ends."""
+    """Saved sign-in for browser autofill. SecretStr masks the username and password in model representations."""
 
     model_config = ConfigDict(hide_input_in_errors=True)
 
